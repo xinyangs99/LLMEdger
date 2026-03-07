@@ -1,0 +1,50 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: download-model
+  namespace: your-namespace  # Replace with your Kubernetes namespace
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      
+      volumes:
+      - name: models
+        persistentVolumeClaim:
+          claimName: models-pvc
+      
+      containers:
+      - name: downloader
+        image: python:3.11-slim
+        
+        resources:
+          requests:
+            cpu: "1"
+            memory: "4Gi"
+          limits:
+            cpu: "2"
+            memory: "8Gi"
+        
+        env:
+        - name: HF_HOME
+          value: /mnt/models/.hf
+        
+        volumeMounts:
+        - name: models
+          mountPath: /mnt/models
+        
+        command: ["/bin/bash", "-c"]
+        args:
+        - |
+          set -e
+          pip install --no-cache-dir huggingface_hub transformers
+          
+          # Download the model
+          python -c "
+          from transformers import AutoModel, AutoTokenizer
+          model_name = 'google/flan-t5-xxl'
+          print(f'Downloading {model_name}...')
+          AutoTokenizer.from_pretrained(model_name, cache_dir='/mnt/models/.hf')
+          AutoModel.from_pretrained(model_name, cache_dir='/mnt/models/.hf')
+          print('Download complete!')
+          "

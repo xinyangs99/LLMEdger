@@ -1,0 +1,49 @@
+name: llmedger
+channels:
+  - defaults
+dependencies:
+  - bzip2=1.0.8=h6c40b1e_6
+  - ca-certificates=2025.7.15=hecd8cb5_0
+  - expat=2.7.1=h6d0c2b6_0
+  - libcxx=19.1.7=haebbb44_3
+  - libffi=3.4.4=hecd8cb5_1
+  - ncurses=6.5=h923df54_0
+  - openssl=3.0.17=hee2dfae_0
+  - pip=25.3=pyhc872135_0
+  - python=3.12.11=he8d2d4c_0
+  - readline=8.3=h49f2429_0
+  - setuptools=78.1.1=py312hecd8cb5_0
+  - sqlite=3.50.2=hc8b0dd6_1
+  - tk=8.6.15=h3a5a201_0
+  - tzdata=2025b=h04d1e81_0
+  - wheel=0.45.1=py312hecd8cb5_0
+  - xz=5.6.4=h46256e1_1
+  - zlib=1.2.13=h4b97444_1
+  - pip:
+      - accelerate==1.12.0
+      - certifi==2025.11.12
+      - charset-normalizer==3.4.4
+      - filelock==3.20.0
+      - fsspec==2025.10.0
+      - hf-xet==1.2.0
+      - huggingface-hub==0.36.0
+      - idna==3.11
+      - jinja2==3.1.6
+      - markupsafe==3.0.3
+      - mpmath==1.3.0
+      - networkx==3.5
+      - numpy==1.26.4
+      - packaging==25.0
+      - psutil==7.1.3
+      - pyyaml==6.0.3
+      - regex==2025.11.3
+      - requests==2.32.5
+      - safetensors==0.7.0
+      - sympy==1.14.0
+      - tokenizers==0.15.2
+      - torch==2.2.2
+      - tqdm==4.67.1
+      - transformers==4.39.3
+      - typing-extensions==4.15.0
+      - urllib3==2.5.0
+
