@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+model_weights/
+model_summary/
+.env
+.DS_Store
